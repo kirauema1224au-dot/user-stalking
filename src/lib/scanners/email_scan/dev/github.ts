@@ -1,3 +1,4 @@
+//勉強用
 import {
   ScanResult,
   createTakenResult,
@@ -47,13 +48,13 @@ export async function scanGitHub(email: string): Promise<ScanResult> {
 
     // Extract CSRF token from HTML - try multiple patterns
     let csrfToken: string | null = null;
-    
+
     // Pattern 1: data-csrf attribute with value
     const csrfMatch1 = html.match(/data-csrf="true"\s+value="([^"]+)"/);
     if (csrfMatch1) {
       csrfToken = csrfMatch1[1];
     }
-    
+
     // Pattern 2: name="authenticity_token" value="..."
     if (!csrfToken) {
       const csrfMatch2 = html.match(/name="authenticity_token"\s+value="([^"]+)"/);
@@ -61,7 +62,7 @@ export async function scanGitHub(email: string): Promise<ScanResult> {
         csrfToken = csrfMatch2[1];
       }
     }
-    
+
     // Pattern 3: value="..." name="authenticity_token"
     if (!csrfToken) {
       const csrfMatch3 = html.match(/value="([^"]+)"\s+name="authenticity_token"/);
